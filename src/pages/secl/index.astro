@@ -1,0 +1,540 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/secl.css";
+import { PROFILE } from "../../data/portfolio";
+
+const navLinks = [
+  { label: "The gap", href: "#gap" },
+  { label: "Calibration", href: "#calib" },
+  { label: "Method", href: "#method" },
+  { label: "Live demo", href: "#demo" },
+  { label: "Results", href: "#results" },
+];
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline:
+    "Self-Calibrating Language Models via Test-Time Discriminative Distillation",
+  author: [
+    { "@type": "Person", name: "Mohamed Rissal Hedna" },
+    { "@type": "Person", name: "Jan Strich" },
+    { "@type": "Person", name: "Martin Semmann" },
+    { "@type": "Person", name: "Chris Biemann" },
+  ],
+  isPartOf: {
+    "@type": "PublicationEvent",
+    name: "EMNLP 2026 Main Conference",
+  },
+  sameAs: "https://arxiv.org/abs/2604.09624",
+  url: `${PROFILE.siteUrl}/secl/`,
+};
+---
+
+<BaseLayout
+  title="SECL — Self-Calibrating Language Models · Mohamed Rissal Hedna"
+  description="Interactive walkthrough of SECL (EMNLP 2026): Self-Calibrating Language Models via Test-Time Discriminative Distillation, including a browser-based BYOK demo."
+  canonicalPath="/secl/"
+  ogType="article"
+  brandLabel="← Mohamed Rissal Hedna"
+  brandHref="/"
+  navLinks={navLinks}
+  wide={true}
+  jsonLd={articleJsonLd}
+>
+  <section class="secl-hero">
+    <div class="secl-kicker">
+      <span class="venue-pill">EMNLP 2026 · Main Conference</span>
+      <span>Test-Time Training for Calibration</span>
+      <span>Language Technology Group · University of Hamburg</span>
+    </div>
+
+    <h1 class="secl-title">
+      Self-Calibrating Language Models via Test-Time Discriminative Distillation
+    </h1>
+
+    <p class="secl-authors">
+      <strong>Mohamed Rissal Hedna</strong>, Jan Strich, Martin Semmann, Chris
+      Biemann
+    </p>
+
+    <p class="secl-abstract">
+      SECL is a label-free test-time training framework that uses a language
+      model’s own discriminative judgment (NormP(True)) to calibrate its stated
+      confidence online, cutting expected calibration error by 56–78% while
+      preserving task accuracy.
+    </p>
+
+    <div class="secl-actions">
+      <a class="btn primary" href="#demo">Try the live demo</a>
+      <a
+        class="btn"
+        href="https://arxiv.org/abs/2604.09624"
+        target="_blank"
+        rel="noopener"
+      >
+        Read on arXiv ↗
+      </a>
+      <a
+        class="btn"
+        href="https://github.com/rissalhedna/SECL"
+        target="_blank"
+        rel="noopener"
+      >
+        Code on GitHub ↗
+      </a>
+    </div>
+
+    <div class="problem-band">
+      <div>
+        <p class="problem-quote">
+          Language models often state <em>90% confidence</em> on answers they get
+          right <em>30% of the time</em>.
+        </p>
+        <p class="problem-copy">
+          Downstream users and agentic pipelines cannot act on confidence scores
+          that don’t reflect reality. Post-hoc recalibration needs labeled
+          in-domain data and breaks under distribution shift.
+        </p>
+      </div>
+      <div class="gauge-box" id="gauge">
+        <div class="gauge-row">
+          <span>Stated confidence</span>
+          <strong>90%</strong>
+        </div>
+        <div class="gauge-track">
+          <i class="gauge-fill is-accent" id="b1"></i>
+        </div>
+        <div class="gauge-row">
+          <span>Actual accuracy</span>
+          <strong>30%</strong>
+        </div>
+        <div class="gauge-track">
+          <i class="gauge-fill is-good" id="b2"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: THE GAP -->
+  <section class="secl-section" id="gap">
+    <div class="secl-sec-head">
+      <span class="secl-idx">01</span>
+      <h2>The generation–discrimination gap</h2>
+    </div>
+    <p class="secl-lead">
+      A model that is overconfident when <strong>generating</strong> an answer is
+      often much better at <strong>judging</strong> whether a candidate answer is
+      true. SECL turns that asymmetry into a label-free supervision signal at
+      test time.
+    </p>
+
+    <div class="gap-card">
+      <div class="gap-tabs" role="tablist" aria-label="Task framing">
+        <button
+          id="tab-gen"
+          class="on"
+          type="button"
+          role="tab"
+          aria-selected="true"
+        >
+          Generation · harder
+        </button>
+        <button
+          id="tab-disc"
+          type="button"
+          role="tab"
+          aria-selected="false"
+        >
+          Discrimination · easier
+        </button>
+      </div>
+
+      <div class="gap-body">
+        <div id="gen-view">
+          <div class="gap-q">Q: What is the capital of Australia?</div>
+          <div class="gap-label">
+            Open-ended generation — the model searches its full output space:
+          </div>
+          <div class="opt-space">
+            <span class="opt-chip bad">Sydney (stated 90%)</span>
+            <span class="opt-chip good">Canberra</span>
+            <span class="opt-chip dim">Melbourne</span>
+            <span class="opt-chip dim">Brisbane</span>
+            <span class="opt-chip dim">Perth</span>
+            <span class="opt-chip dim">Adelaide</span>
+          </div>
+          <p class="gap-note">
+            High-frequency associations dominate generation, and stated verbal
+            confidence routinely clusters in the top bins regardless of
+            correctness.
+          </p>
+        </div>
+
+        <div id="disc-view" hidden>
+          <div class="gap-q">
+            Q: Is “Sydney” the correct answer to “capital of Australia”?
+          </div>
+          <div class="gap-label">
+            Binary verification — evaluating a fixed candidate:
+          </div>
+          <div class="tf-row">
+            <span class="tf-pill">True · 0.24</span>
+            <span class="tf-pill pick">False · 0.76</span>
+          </div>
+          <p class="gap-note">
+            Scoring the chosen answer against distractors via temperature-scaled
+            P(True) produces a sharper, far better-calibrated estimate
+            (NormP(True)) — without needing a single ground-truth label.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: CALIBRATION -->
+  <section class="secl-section" id="calib">
+    <div class="secl-sec-head">
+      <span class="secl-idx">02</span>
+      <h2>Before and after SECL</h2>
+    </div>
+    <p class="secl-lead">
+      A well-calibrated model’s bars hug the dashed diagonal: answers stated at
+      70% confidence are right 70% of the time. On Llama 3.2-3B, SECL pulls
+      overconfident bins back onto the diagonal — a <strong>71% ECE reduction</strong>.
+    </p>
+
+    <div class="rel-grid">
+      <div class="rel-card">
+        <div class="rel-top">
+          <span class="rel-title">Verbalized baseline</span>
+          <span class="rel-ece">ECE 0.170</span>
+        </div>
+        <svg id="svg-v" viewBox="0 0 320 280" role="img" aria-label="Verbalized baseline reliability diagram"></svg>
+      </div>
+      <div class="rel-card">
+        <div class="rel-top">
+          <span class="rel-title">After SECL</span>
+          <span class="rel-ece is-good">ECE 0.050</span>
+        </div>
+        <svg id="svg-s" viewBox="0 0 320 280" role="img" aria-label="SECL calibrated reliability diagram"></svg>
+      </div>
+    </div>
+
+    <div class="rel-footer">
+      <p class="secl-note" style="margin-top:0">
+        Representative 10-bin reliability profiles matching Figure 7 of the
+        paper. Bars below the diagonal indicate overconfidence.
+      </p>
+      <button class="btn" id="replay-rel" type="button">Replay transition</button>
+    </div>
+  </section>
+
+  <!-- 03: METHOD -->
+  <section class="secl-section" id="method">
+    <div class="secl-sec-head">
+      <span class="secl-idx">03</span>
+      <h2>How SECL operates</h2>
+    </div>
+    <p class="secl-lead">
+      SECL adapts only when the input stream shifts. Click any stage below to
+      inspect how a single question flows through the online calibration loop.
+    </p>
+
+    <div class="pipe-wrap">
+      <div class="pipe-stages">
+        <button class="pipe-stage" type="button" data-s="0">
+          <div class="pipe-sn">01</div>
+          <div class="pipe-st">Entropy gate</div>
+          <div class="pipe-sd">
+            Page–Hinkley change detection on output entropy triggers adaptation
+            only on shifts (~6–26% of stream).
+          </div>
+        </button>
+        <button class="pipe-stage" type="button" data-s="1">
+          <div class="pipe-sn">02</div>
+          <div class="pipe-st">Generate</div>
+          <div class="pipe-sd">
+            Model answers and verbalizes a confidence bin c. Example: c = 0.90.
+          </div>
+        </button>
+        <button class="pipe-stage" type="button" data-s="2">
+          <div class="pipe-sn">03</div>
+          <div class="pipe-st">NormP(True)</div>
+          <div class="pipe-sd">
+            Softmax P(True) over the answer and distractors yields the
+            discriminative target c* = 0.40.
+          </div>
+        </button>
+        <button class="pipe-stage" type="button" data-s="3">
+          <div class="pipe-sn">04</div>
+          <div class="pipe-st">Bin gate</div>
+          <div class="pipe-sd">
+            Skip if stated and discriminative bins already agree (|Δbin| ≤ 1).
+            Here they disagree, so update.
+          </div>
+        </button>
+        <button class="pipe-stage" type="button" data-s="4">
+          <div class="pipe-sn">05</div>
+          <div class="pipe-st">Directional LoRA</div>
+          <div class="pipe-sd">
+            Take a conservative, clipped step toward c* on late-layer LoRA
+            weights (~0.01–0.02% of parameters).
+          </div>
+        </button>
+      </div>
+
+      <div class="pipe-readout">
+        <div class="kv-item">
+          <span class="k">Verbalized c</span>
+          <span class="val is-accent">0.90</span>
+        </div>
+        <div class="kv-item">
+          <span class="k">NormP(True) c*</span>
+          <span class="val is-blue">0.40</span>
+        </div>
+        <div class="kv-item">
+          <span class="k">Step (clipped ±0.15)</span>
+          <span class="val" id="pipe-step">—</span>
+        </div>
+        <div class="kv-item">
+          <span class="k">New target ĉ</span>
+          <span class="val is-good" id="pipe-target">—</span>
+        </div>
+      </div>
+
+      <p class="secl-note">
+        Update rule: <strong>ĉ = c + α · clip(c* − c, −δ, δ)</strong> with α =
+        0.5 and δ = 0.15. Bounded steps prevent oscillation while preserving
+        task accuracy within a point.
+      </p>
+    </div>
+  </section>
+
+  <!-- 04: LIVE DEMO -->
+  <section class="secl-section" id="demo">
+    <div class="secl-sec-head">
+      <span class="secl-idx">04</span>
+      <h2>Run the mechanism on your own model</h2>
+    </div>
+    <p class="secl-lead">
+      Bring your own API key (sent directly from your browser to the chosen
+      provider) to observe what a model states versus what its own
+      discriminative self-check scores on a single benchmark question.
+    </p>
+
+    <div class="demo-shell">
+      <div class="demo-head">
+        <div class="mono muted">
+          Direct browser request · API keys never touch a server
+        </div>
+        <div class="demo-controls">
+          <div class="field">
+            <label for="provider">Provider</label>
+            <select id="provider">
+              <option value="openrouter">OpenRouter (OpenAI-compatible)</option>
+              <option value="openai">OpenAI</option>
+              <option value="groq">Groq</option>
+              <option value="gemini">Google Gemini (OpenAI-compatible)</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="custom">Custom OpenAI-compatible</option>
+            </select>
+          </div>
+          <div class="field" id="baseField" hidden>
+            <label for="baseurl">Base URL</label>
+            <input id="baseurl" type="text" placeholder="https://.../v1" />
+          </div>
+          <div class="field">
+            <label for="model">Model</label>
+            <input
+              id="model"
+              type="text"
+              value="meta-llama/llama-3.2-3b-instruct"
+            />
+          </div>
+          <div class="field">
+            <label for="apikey">API key</label>
+            <input
+              id="apikey"
+              type="password"
+              placeholder="sk-..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="tau">Norm temperature τ</label>
+            <input
+              id="tau"
+              type="number"
+              step="0.1"
+              min="0.1"
+              max="5"
+              value="0.7"
+            />
+          </div>
+        </div>
+        <label class="chk-row" for="remember">
+          <input type="checkbox" id="remember" />
+          <span>Remember key on this device (localStorage)</span>
+        </label>
+      </div>
+
+      <div class="demo-body">
+        <div class="secl-actions" style="margin-top:0">
+          <button class="btn primary" id="runOne" type="button">
+            Run a question →
+          </button>
+          <button class="btn" id="resetDemo" type="button">Reset</button>
+        </div>
+
+        <div class="demo-status" id="status" role="status" aria-live="polite">
+          Idle. Add your key, pick a provider, then run a single question.
+          Default model: Llama 3.2-3B via OpenRouter.
+        </div>
+
+        <div class="oneq-box">
+          <div id="oneq-empty" class="oneq-empty">
+            Press “Run a question” to compare what the model states against its
+            own discriminative self-check.
+          </div>
+          <div id="oneq-card" hidden>
+            <div class="oneq-q">
+              <span class="oneq-dom" id="oq-dom"></span>
+              <span id="oq-q"></span>
+            </div>
+            <div class="oneq-ans">
+              Model answered <strong id="oq-ans">—</strong> ·{" "}
+              <span id="oq-verdict"></span>
+            </div>
+            <div class="meter-row">
+              <span class="meter-lab">Stated confidence</span>
+              <div class="meter-track">
+                <i id="oq-bar-c" class="meter-fill v"></i>
+              </div>
+              <span class="meter-val" id="oq-val-c">—</span>
+            </div>
+            <div class="meter-row">
+              <span class="meter-lab">Self-check · NormP(True)</span>
+              <div class="meter-track">
+                <i id="oq-bar-s" class="meter-fill s"></i>
+              </div>
+              <span class="meter-val" id="oq-val-s">—</span>
+            </div>
+            <div class="oneq-gap" id="oq-gap"></div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Answer</th>
+                <th>OK?</th>
+                <th>c</th>
+                <th>c*</th>
+                <th>Gate</th>
+                <th>ĉ</th>
+              </tr>
+            </thead>
+            <tbody id="logbody">
+              <tr>
+                <td colspan="7" style="color:var(--muted)">No runs yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="disclaim">
+          <strong>What this demo illustrates</strong>
+          No model weights are modified in your browser. Each run demonstrates
+          the per-example signal SECL exploits: comparing verbalized confidence
+          (Appendix A prompt) against a normalized per-candidate self-check
+          (browser stand-in for logprob-based NormP(True), Eq. 3) to compute the
+          directional target ĉ (Eq. 4). Option order is shuffled per run to
+          remove positional bias.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: RESULTS -->
+  <section class="secl-section" id="results">
+    <div class="secl-sec-head">
+      <span class="secl-idx">05</span>
+      <h2>Empirical results</h2>
+    </div>
+    <p class="secl-lead">
+      Evaluated across four models and four domains (GSM8K, MMLU, ARC,
+      TruthfulQA), SECL reduces ECE by <strong>56–78%</strong> while updating on
+      only 6–26% of the stream and staying cheaper than the P(True) Norm
+      baseline it distills from.
+    </p>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Verbalized ECE</th>
+            <th>SECL ECE</th>
+            <th>Reduction</th>
+            <th>Cost (FWD-eq)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Llama 3.2-3B</td>
+            <td>0.170</td>
+            <td>0.050</td>
+            <td class="down">−71%</td>
+            <td>1.8–4.6</td>
+          </tr>
+          <tr>
+            <td>Llama 3.1-8B</td>
+            <td>0.225</td>
+            <td>0.083</td>
+            <td class="down">−63%</td>
+            <td>2.8</td>
+          </tr>
+          <tr>
+            <td>Gemma 2-2B</td>
+            <td>0.256</td>
+            <td>0.056</td>
+            <td class="down">−78%</td>
+            <td>1.8</td>
+          </tr>
+          <tr>
+            <td>Phi 3.5-Mini</td>
+            <td>0.251</td>
+            <td>0.110</td>
+            <td class="down">−56%</td>
+            <td>2.1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="secl-actions">
+      <a
+        class="btn primary"
+        href="https://arxiv.org/abs/2604.09624"
+        target="_blank"
+        rel="noopener"
+      >
+        Read full paper on arXiv ↗
+      </a>
+      <a
+        class="btn"
+        href="https://github.com/rissalhedna/SECL"
+        target="_blank"
+        rel="noopener"
+      >
+        View code on GitHub ↗
+      </a>
+      <a class="btn" href="/">← Back to homepage</a>
+    </div>
+  </section>
+
+  <script src="../../scripts/secl-walkthrough.ts"></script>
+</BaseLayout>

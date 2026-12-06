@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rissalhedna.github.io/sitemap.xml

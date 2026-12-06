@@ -1,0 +1,11 @@
+# Build outputs
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# OS & Editor
+.DS_Store
+.env
+.env.*

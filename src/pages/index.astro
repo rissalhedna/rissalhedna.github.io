@@ -1,0 +1,417 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  PROFILE,
+  RECENT_NEWS,
+  PUBLICATIONS,
+  SELECTED_WORK,
+  PROJECTS,
+  TALKS,
+  EXPERIENCE,
+} from "../data/portfolio";
+
+import profileImg from "../assets/profile.jpg";
+import codetalksImg from "../assets/codetalks.jpg";
+import llmdayImg from "../assets/llmday.jpg";
+import regulaidoImg from "../assets/regulaido-doc-researcher.webp";
+import plazmapunkImg from "../assets/plazmapunk-poster.webp";
+import fiindoLightImg from "../assets/fiindo-report-light.webp";
+import tesseraImg from "../assets/tessera-map.png";
+import withrssleImg from "../assets/withrssle.png";
+
+const navLinks = [
+  { label: "Publications", href: "#publications" },
+  { label: "Work", href: "#work" },
+  { label: "Projects", href: "#projects" },
+  { label: "Talks", href: "#talks" },
+  { label: "Experience", href: "#experience" },
+];
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  jobTitle: PROFILE.role,
+  url: PROFILE.siteUrl,
+  email: `mailto:${PROFILE.email}`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hamburg",
+    addressCountry: "DE",
+  },
+  sameAs: PROFILE.social.filter((s) => s.external).map((s) => s.href),
+  worksFor: {
+    "@type": "Organization",
+    name: "PHAROS Labs",
+    url: "https://pharos-labs.com/",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "University of Hamburg",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Lebanese American University",
+    },
+  ],
+};
+
+const talkImages = {
+  codetalks: codetalksImg,
+  llmday: llmdayImg,
+};
+---
+
+<BaseLayout
+  title={`${PROFILE.name} · ${PROFILE.role}`}
+  description={PROFILE.description}
+  canonicalPath="/"
+  brandLabel={PROFILE.shortName}
+  brandHref="#top"
+  navLinks={navLinks}
+  jsonLd={personJsonLd}
+>
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <Image
+        src={profileImg}
+        alt={`Portrait of ${PROFILE.name}`}
+        width={216}
+        height={216}
+        format="webp"
+        quality={88}
+        class="portrait"
+        loading="eager"
+      />
+      <div>
+        <h1>{PROFILE.name}</h1>
+        <p class="hero-subtitle">{PROFILE.role} · {PROFILE.location}</p>
+      </div>
+    </div>
+
+    <div class="hero-bio">
+      <p>
+        I research and build reliable language models and applied AI systems.
+        I am a Forward Deployed AI Engineer at{" "}
+        <a href="https://pharos-labs.com/" target="_blank" rel="noopener">
+          <strong>PHAROS Labs</strong>
+        </a>{" "}
+        working on{" "}
+        <a
+          href="https://pharos-labs.com/regulaido"
+          target="_blank"
+          rel="noopener"
+        >
+          Regulaido
+        </a>
+        , an agentic platform for regulated life sciences, and an M.Sc. graduate
+        from the{" "}
+        <a
+          href="https://www.inf.uni-hamburg.de/en/inst/ab/lt/home.html"
+          target="_blank"
+          rel="noopener"
+        >
+          Language Technology Group
+        </a>{" "}
+        at the University of Hamburg.
+      </p>
+      <p>
+        My work spans trustworthy LLMs and uncertainty quantification (first
+        author of{" "}
+        <a href="/secl/">SECL</a>,{" "}
+        <a href="https://2026.emnlp.org/" target="_blank" rel="noopener">
+          EMNLP 2026
+        </a>
+        ), multimodal generation systems, and production evaluation for
+        real-world AI.
+      </p>
+    </div>
+
+    <div class="hero-links" aria-label="Profiles and contact">
+      {
+        PROFILE.social.map((item) => (
+          <a
+            href={item.href}
+            target={item.external ? "_blank" : undefined}
+            rel={item.external ? "noopener" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="recent">
+    <h2 class="section-heading">Recent</h2>
+    <ul class="dated-list">
+      {
+        RECENT_NEWS.map((item) => (
+          <li>
+            <span class="dated-when">{item.date}</span>
+            <div class="dated-body">
+              {item.text}{" "}
+              {item.link && (
+                <a
+                  href={item.link.href}
+                  target={item.link.external ? "_blank" : undefined}
+                  rel={item.link.external ? "noopener" : undefined}
+                >
+                  {item.link.label}
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="publications">
+    <h2 class="section-heading">Publications</h2>
+    <ul class="pub-list">
+      {
+        PUBLICATIONS.map((pub) => (
+          <li>
+            <div class="pub-title">
+              <a
+                href={pub.href}
+                target={pub.external ? "_blank" : undefined}
+                rel={pub.external ? "noopener" : undefined}
+              >
+                {pub.title}
+              </a>
+            </div>
+            <div class="pub-authors">
+              {pub.authors.map((a, idx) => (
+                <>
+                  {a.self ? <strong>{a.name}</strong> : a.name}
+                  {idx < pub.authors.length - 1 ? ", " : ""}
+                </>
+              ))}
+            </div>
+            <div class="pub-meta">
+              <span class:list={["pub-venue", { "is-highlight": pub.highlight }]}>
+                {pub.venue}
+                {pub.venueDetail ? ` · ${pub.venueDetail}` : ""}
+              </span>
+              <span class="pub-links">
+                {pub.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener" : undefined}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </span>
+            </div>
+            {pub.bibtex && (
+              <details class="bibtex">
+                <summary>BibTeX</summary>
+                <div class="bibtex-box">
+                  <button class="copy-btn" type="button" data-copy={pub.bibtex}>
+                    Copy
+                  </button>
+                  <pre>{pub.bibtex}</pre>
+                </div>
+              </details>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="work">
+    <h2 class="section-heading">Selected Work</h2>
+    <div class="work-list">
+      {
+        SELECTED_WORK.map((item) => (
+          <article class="work-item">
+            <a
+              class="work-thumb"
+              href={item.href}
+              target="_blank"
+              rel="noopener"
+              aria-label={`${item.name} — ${item.org}`}
+            >
+              {item.video ? (
+                <video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster={
+                    item.image === "plazmapunk"
+                      ? plazmapunkImg.src
+                      : item.image === "regulaido"
+                        ? regulaidoImg.src
+                        : item.image === "fiindo"
+                          ? fiindoLightImg.src
+                          : undefined
+                  }
+                  aria-label={`${item.name} preview`}
+                >
+                  <source src={item.video} type="video/mp4" />
+                </video>
+              ) : item.image === "tessera" ? (
+                <Image
+                  src={tesseraImg}
+                  alt="Tessera European master's eligibility map"
+                  width={368}
+                  height={230}
+                  format="webp"
+                  quality={84}
+                />
+              ) : item.image === "withrssle" ? (
+                <Image
+                  src={withrssleImg}
+                  alt="withrssle education platform"
+                  width={368}
+                  height={230}
+                  format="webp"
+                  quality={84}
+                />
+              ) : null}
+            </a>
+
+            <div>
+              <div class="work-head">
+                <a
+                  class="work-title"
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {item.name}
+                  <span class="work-org"> · {item.org}</span>
+                </a>
+                <span class="work-period">{item.period}</span>
+              </div>
+              <p class="work-summary">{item.summary}</p>
+              <p class="work-impact">{item.impact}</p>
+              <div class="work-links">
+                {item.links.map((link) => (
+                  <a
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener" : undefined}
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 class="section-heading">Open Source &amp; Projects</h2>
+    <ul class="dated-list">
+      {
+        PROJECTS.map((proj) => (
+          <li>
+            <span class="dated-when">{proj.year}</span>
+            <div>
+              <a
+                class="dated-title"
+                href={proj.href}
+                target="_blank"
+                rel="noopener"
+              >
+                {proj.name}
+              </a>
+              <p class="dated-note">{proj.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" id="talks">
+    <h2 class="section-heading">Talks</h2>
+    <div class="talks-grid">
+      {
+        TALKS.map((talk) => (
+          <article class="talk-card">
+            <a
+              class="talk-photo"
+              href={talk.href}
+              target="_blank"
+              rel="noopener"
+            >
+              <Image
+                src={talkImages[talk.image]}
+                alt={talk.alt}
+                width={680}
+                height={382}
+                format="webp"
+                quality={84}
+              />
+            </a>
+            <div class="talk-meta">
+              {talk.event} · {talk.date}
+            </div>
+            <div class="talk-title">
+              <a href={talk.href} target="_blank" rel="noopener">
+                {talk.title}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="section-heading">Experience &amp; Education</h2>
+    <ul class="dated-list">
+      {
+        EXPERIENCE.map((item) => (
+          <li>
+            <span class="dated-when">{item.period}</span>
+            <div>
+              <div class="dated-title">
+                {item.role},{" "}
+                {item.orgHref ? (
+                  <a href={item.orgHref} target="_blank" rel="noopener">
+                    {item.org}
+                  </a>
+                ) : (
+                  item.org
+                )}
+              </div>
+              <p class="dated-note">{item.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () {
+              btn.textContent = "Copy";
+            }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
