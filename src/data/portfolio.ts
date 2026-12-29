@@ -306,10 +306,10 @@ export const SELECTED_WORK: WorkItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     year: "2026",
-    name: "Agent Skills (agentify-codebase & desloppify)",
+    name: "Agent Skills (agentify-codebase, scale-coding-agents & desloppify)",
     href: "https://github.com/rissalhedna/skills",
     description:
-      "Coding-agent skills for <100ms local AST checks, file-size caps, and cleaning up AI-generated prose and code, with numbers from 801 sessions in the /agentify/ notes.",
+      "Coding-agent skills for <100ms local AST checks, file-size caps, Inverse Trust Pyramid guardrails & verification, and cleaning up AI-generated prose and code, with numbers from 801 sessions in the /agentify/ notes.",
   },
   {
     year: "2026",
