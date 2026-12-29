@@ -5,8 +5,8 @@ import { PROFILE } from "../../data/portfolio";
 
 const navLinks = [
   { label: "Numbers", href: "#numbers" },
-  { label: "Ratchets", href: "#ratchets" },
-  { label: "Gates", href: "#gates" },
+  { label: "File size", href: "#ratchets" },
+  { label: "Checks", href: "#gates" },
   { label: "Install", href: "#install" },
 ];
 
@@ -15,7 +15,7 @@ const installCmd = "npx skills add rissalhedna/skills --skill agentify-codebase"
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  headline: "Zero-Slack Codebases for Coding Agents",
+  headline: "Restructuring a Repo for Coding Agents",
   datePublished: "2026-12-28",
   author: {
     "@type": "Person",
@@ -28,8 +28,8 @@ const articleJsonLd = {
 ---
 
 <BaseLayout
-  title="Zero-Slack Codebases for Coding Agents · Mohamed Rissal Hedna"
-  description="Empirical telemetry from 801 Zed agent threads and 265 commits on Tessera: how sub-100ms AST gates, one-way ratchets, and monolith decomposition cut commit cost by 53% and active agent time by 43%."
+  title="Restructuring a Repo for Coding Agents · Mohamed Rissal Hedna"
+  description="Numbers from 801 coding-agent sessions and 265 commits: how splitting large files and replacing markdown rules with <100ms local checks cut commit cost by 53% and active time by 43%."
   canonicalPath="/agentify/"
   ogType="article"
   brandLabel="← Mohamed Rissal Hedna"
@@ -40,23 +40,22 @@ const articleJsonLd = {
 >
   <section class="ag-hero">
     <div class="ag-kicker">
-      <span class="ag-pill">Engineering Report</span>
+      <span class="ag-pill">Engineering Notes</span>
       <span>December 2026</span>
-      <span>801 Agent Threads · 265 Commits · 860k Code LOC</span>
+      <span>801 Agent Sessions · 265 Commits</span>
     </div>
 
-    <h1 class="ag-title">Zero-Slack Codebases for Coding Agents</h1>
+    <h1 class="ag-title">Restructuring a Repo for Coding Agents</h1>
 
     <p class="ag-summary">
-      Never ask a coding agent to remember in prose what a sub-100ms static
-      check can enforce with an exact fix instruction. After five weeks of
-      building{" "}
+      Coding agents mostly ignore rules written in <code>AGENTS.md</code>.
+      While building{" "}
       <a href="https://tessera.withrssle.com/" target="_blank" rel="noopener">
         Tessera
-      </a>{" "}
-      with coding agents, replacing prose conventions with AST gates, one-way
-      module ratchets, and decomposed files cut standardized cost per commit by
-      53% and active agent time by 43%.
+      </a>
+      , I moved those rules into local checks that run in under 100ms and split
+      our largest files. Same work now takes half the time and costs less than
+      half as much.
     </p>
 
     <div class="ag-install-bar">
@@ -80,50 +79,48 @@ const articleJsonLd = {
       </a>
     </div>
 
-    <div class="ag-stat-strip" aria-label="Headline telemetry">
+    <div class="ag-stat-strip" aria-label="Headline numbers">
       <div class="ag-stat-card">
         <div class="ag-stat-val is-good">−53%</div>
-        <div class="ag-stat-label">Cost per 706-LOC commit ($1.50 → $0.71)</div>
+        <div class="ag-stat-label">Cost per commit (1.00× → 0.47×)</div>
       </div>
       <div class="ag-stat-card">
         <div class="ag-stat-val is-good">−43%</div>
-        <div class="ag-stat-label">Active agent time (12.7m → 7.2m)</div>
+        <div class="ag-stat-label">Time per commit (12.7m → 7.2m)</div>
       </div>
       <div class="ag-stat-card">
         <div class="ag-stat-val is-good">−44%</div>
-        <div class="ag-stat-label">Tool calls per commit (88.6 → 49.7)</div>
+        <div class="ag-stat-label">Tool calls (89 → 50)</div>
       </div>
       <div class="ag-stat-card">
         <div class="ag-stat-val">92.2%</div>
-        <div class="ag-stat-label">Prompt cache hit rate (+3.5 pp)</div>
+        <div class="ag-stat-label">Cache hit rate (+3.5 pts)</div>
       </div>
     </div>
   </section>
 
-  <!-- 01: MEASURED RESULTS -->
+  <!-- 01: NUMBERS -->
   <section class="ag-section" id="numbers">
     <div class="ag-sec-head">
       <span class="ag-idx">01</span>
       <h2>Measured results</h2>
     </div>
     <p class="ag-lead">
-      Every figure below comes from local thread telemetry across{" "}
-      <strong>801 Zed agent threads</strong> and{" "}
-      <strong>265 local commits</strong> on Tessera (a FastAPI, PostgreSQL, and
-      React 19 monorepo). To compare work fairly across feature spikes, commits
-      are normalized to the repository’s median <strong>706-LOC</strong>{" "}
-      standardized commit after stripping lockfiles, generated OpenAPI schemas,
-      and skill markdown files.
+      These numbers come from <strong>801 local agent sessions</strong> and{" "}
+      <strong>265 commits</strong> on Tessera (a FastAPI, PostgreSQL, and
+      React 19 monorepo). To compare uneven feature sizes fairly, commits are
+      normalized to the repo’s median <strong>706-line</strong> commit after
+      stripping lockfiles, generated OpenAPI schemas, and markdown skills.
     </p>
 
-    <h3 class="ag-subhead">Phase comparison (per standardized 706-LOC commit)</h3>
+    <h3 class="ag-subhead">Before vs. after (per normalized 706-line commit)</h3>
     <div class="ag-table-scroll">
       <table class="ag-table">
         <thead>
           <tr>
             <th>Phase</th>
             <th>Window</th>
-            <th class="num">Cost / commit</th>
+            <th class="num">Relative cost</th>
             <th class="num">Active time</th>
             <th class="num">Tool calls</th>
             <th class="num">Cache hit rate</th>
@@ -131,25 +128,25 @@ const articleJsonLd = {
         </thead>
         <tbody>
           <tr>
-            <td>Phase 0 · Greenfield &amp; migrations</td>
+            <td>Greenfield &amp; initial scaffolding</td>
             <td class="muted-cell">Nov 22 – Dec 19</td>
-            <td class="num">$0.78</td>
+            <td class="num">0.52×</td>
             <td class="num muted-cell">—</td>
             <td class="num muted-cell">—</td>
             <td class="num muted-cell">—</td>
           </tr>
           <tr>
-            <td>Phase 1 · Mature baseline (prose rules)</td>
+            <td>Mature repo with markdown rules</td>
             <td class="muted-cell">Dec 20 – Dec 25</td>
-            <td class="num">$1.50</td>
+            <td class="num">1.00×</td>
             <td class="num">12.7m</td>
             <td class="num">88.6</td>
             <td class="num">88.7%</td>
           </tr>
           <tr class="is-highlight">
-            <td><strong>Phase 2 · Zero-slack + decomposed</strong></td>
+            <td><strong>After splitting files + local checks</strong></td>
             <td class="muted-cell">Dec 26 – Dec 28</td>
-            <td class="num good">$0.71 (−53%)</td>
+            <td class="num good">0.47× (−53%)</td>
             <td class="num good">7.2m (−43%)</td>
             <td class="num good">49.7 (−44%)</td>
             <td class="num good">92.2%</td>
@@ -158,35 +155,35 @@ const articleJsonLd = {
       </table>
     </div>
 
-    <h3 class="ag-subhead">Lifetime counterfactuals across all 801 threads</h3>
+    <h3 class="ag-subhead">Model routing &amp; caching across all 801 sessions</h3>
     <div class="ag-table-scroll">
       <table class="ag-table">
         <thead>
           <tr>
-            <th>Pricing &amp; caching regime</th>
-            <th class="num">Total spend</th>
-            <th class="num">Savings from actual workflow</th>
+            <th>Setup</th>
+            <th class="num">Relative total cost</th>
+            <th class="num">Savings</th>
           </tr>
         </thead>
         <tbody>
           <tr class="is-highlight">
-            <td><strong>Actual (tiered models + prompt caching)</strong></td>
-            <td class="num"><strong>$1,141.88</strong></td>
+            <td><strong>Actual (model tiering + prompt caching)</strong></td>
+            <td class="num"><strong>1.00×</strong></td>
             <td class="num muted-cell">Baseline</td>
           </tr>
           <tr>
-            <td>Counterfactual · All-flagship routing</td>
-            <td class="num">$2,148.57</td>
+            <td>Always using flagship models</td>
+            <td class="num">1.88×</td>
             <td class="num good">−46.9%</td>
           </tr>
           <tr>
-            <td>Counterfactual · All-Opus routing</td>
-            <td class="num">$4,129.66</td>
+            <td>Always using Opus</td>
+            <td class="num">3.62×</td>
             <td class="num good">−72.3%</td>
           </tr>
           <tr>
-            <td>Counterfactual · Uncached (0% prompt cache)</td>
-            <td class="num">$4,265.19</td>
+            <td>Without prompt caching (0% hit)</td>
+            <td class="num">3.74×</td>
             <td class="num good">−73.2%</td>
           </tr>
         </tbody>
@@ -194,49 +191,47 @@ const articleJsonLd = {
     </div>
 
     <div class="ag-caveats">
-      <div class="ag-caveats-title">Measurement caveats</div>
+      <div class="ag-caveats-title">Caveats</div>
       <ul>
         <li>
-          <strong>Phase 0 greenfield bias:</strong> The $0.78/commit cost from
-          Nov 22 to Dec 19 reflects greenfield scaffolding and isolated data
-          migrations where modules were small and decoupled. As the codebase
-          matured in Phase 1, edit cost doubled to $1.50/commit until static
-          gates and decomposition reversed the trend.
+          <strong>Greenfield phase was artificially cheap:</strong> Early
+          scaffolding (Nov 22 – Dec 19) ran at 0.52× because files were small
+          and isolated. Once the codebase grew, per-commit cost nearly doubled
+          (1.00×) until we split the large files and added local checks.
         </li>
         <li>
-          <strong>Phase 2 churn and Dec 28 flagship audit:</strong> The Dec 26–28
-          window includes bulk refactoring across 13 large entrypoints alongside
-          a focused Dec 28 flagship-model audit. High-churn splitting amplifies
-          raw line diffs, while the Dec 28 audit pushed flagship model share up
-          inside that three-day slice.
+          <strong>Refactoring churn:</strong> The Dec 26–28 window includes
+          bulk file splits across 13 entrypoints and a Dec 28 flagship-model
+          review pass, which slightly raises flagship share inside that window.
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 02: RATCHETS & MONOLITH DECOMPOSITION -->
+  <!-- 02: FILE SPLITS & CAPS -->
   <section class="ag-section" id="ratchets">
     <div class="ag-sec-head">
       <span class="ag-idx">02</span>
-      <h2>One-way ratchets &amp; monolith decomposition</h2>
+      <h2>Splitting big files and capping their size</h2>
     </div>
     <p class="ag-lead">
-      Multi-thousand-line files degrade agent accuracy because models re-read
-      irrelevant context on every edit. Across two refactoring commits,{" "}
-      <strong>13 entrypoints dropped from 34,553 to 4,675 LOC (−86%)</strong>,
-      and one-way ceilings in <code>check_architecture.py</code> and{" "}
-      <code>check-patterns.mjs</code> prevent them from growing back.
+      Multi-thousand-line files hurt agent accuracy and burn tokens because the
+      model re-reads irrelevant code on every edit. Across two refactoring
+      commits,{" "}
+      <strong>13 entrypoints dropped from 34,553 to 4,675 lines (−86%)</strong>,
+      and one-way line caps in <code>check_architecture.py</code> and{" "}
+      <code>check-patterns.mjs</code> keep them from growing back.
     </p>
 
     <div class="ag-table-scroll">
       <table class="ag-table">
         <thead>
           <tr>
-            <th>Decomposed entrypoint (top 8 of 13)</th>
+            <th>Split file (top 8 of 13)</th>
             <th class="num">Before</th>
             <th class="num">After</th>
-            <th class="num">Reduction</th>
-            <th>Extracted structure</th>
+            <th class="num">Cut</th>
+            <th>New layout</th>
           </tr>
         </thead>
         <tbody>
@@ -301,139 +296,131 @@ const articleJsonLd = {
     </div>
   </section>
 
-  <!-- 03: THE 6 PILLARS -->
+  <!-- 03: WHAT ACTUALLY WORKED -->
   <section class="ag-section" id="gates">
     <div class="ag-sec-head">
       <span class="ag-idx">03</span>
-      <h2>What actually worked: the 6 pillars</h2>
+      <h2>What actually worked</h2>
     </div>
     <p class="ag-lead">
-      Prose guidelines fail predictably once context exceeds 50k tokens. Each
-      pillar replaces a behavioral request with a deterministic local check or
-      bounded workflow invariant.
+      Markdown rules stop working once a thread grows past 50k tokens. Each step
+      below replaces a prose instruction with a fast local check or a hard size
+      limit.
     </p>
 
     <div class="ag-pillars">
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">01</span>
-          <h3>Sub-100ms zero-slack AST &amp; pattern gates</h3>
+          <h3>Sub-100ms local AST &amp; pattern checks</h3>
         </div>
         <p>
           Two stdlib-only scripts (<code>api/scripts/check_architecture.py</code>{" "}
-          for Python AST analysis and <code>web/scripts/check-patterns.mjs</code>{" "}
-          for TypeScript/React) enforce layer boundaries, auth defaults, typed{" "}
-          <code>response_model=</code> declarations, async{" "}
-          <code>lazy="raise"</code> safety, and ban raw <code>&lt;select&gt;</code>{" "}
-          elements or scattered timers.
+          for Python and <code>web/scripts/check-patterns.mjs</code> for
+          TypeScript/React) check layer boundaries, auth defaults,{" "}
+          <code>response_model=</code> types, async <code>lazy="raise"</code>,
+          and ban raw <code>&lt;select&gt;</code> tags or scattered timers.
         </p>
         <p>
-          Every rule emits an exact one-line fix instruction so an agent corrects
-          violations on its next turn without guessing. Both scripts run{" "}
-          <code>--self-test</code> against planted failing and passing fixtures
-          before scanning the repository, ensuring a broken regex never passes CI
-          silently.
+          Every failure prints a one-line fix instruction so the agent fixes it
+          on the next turn without guessing. Both scripts run{" "}
+          <code>--self-test</code> against planted good and bad fixtures before
+          scanning the repo, so a broken rule never passes CI silently.
         </p>
       </article>
 
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">02</span>
-          <h3>One-way file-size ratchets &amp; stale-ratchet enforcement</h3>
+          <h3>File-size caps that only go down</h3>
         </div>
         <p>
-          Legacy files over the global ceiling (800 LOC backend, 650 LOC
-          frontend, 350 LOC routes) have their exact current line count pinned in
-          a ratchet map. Adding a single line fails immediately.
+          Legacy files above the global limit (800 lines backend, 650 frontend,
+          350 routes) have their current line count pinned in a ratchet map.
+          Adding a single line fails the check immediately.
         </p>
         <p>
-          Shrinking a ratcheted file by 25–40 LOC or crossing below the global
-          limit also fails with <code>[stale-ratchet]</code> until you run{" "}
-          <code>--fix-ratchets</code>, locking the smaller footprint permanently.
-          Decomposed entrypoints like <code>cv_render.py</code> (260 LOC) and{" "}
-          <code>client.ts</code> (40 LOC) sit under{" "}
-          <code>FACADE_MODULE_CEILINGS</code> so inline code cannot creep back in.
+          Shrinking a pinned file by 25–40 lines also triggers{" "}
+          <code>[stale-ratchet]</code> until you run <code>--fix-ratchets</code>,
+          locking in the smaller size permanently. Split entrypoints like{" "}
+          <code>cv_render.py</code> (260 lines) and <code>client.ts</code> (40
+          lines) stay capped under <code>FACADE_MODULE_CEILINGS</code>.
         </p>
       </article>
 
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">03</span>
-          <h3>Machine-verified agent context</h3>
+          <h3>Checked docs and a single feature index</h3>
         </div>
         <p>
-          Stale documentation sends agents down dead file paths.{" "}
-          <code>scripts/check-docs.py</code> runs in under 50ms and parses every
-          backticked repo path, relative markdown link, and{" "}
-          <code>just &lt;recipe&gt;</code> command across <code>AGENTS.md</code>{" "}
-          and core architecture docs, failing CI if any referenced file or
-          recipe disappears.
+          Stale docs send agents down dead file paths.{" "}
+          <code>scripts/check-docs.py</code> runs in under 50ms and checks every
+          backticked path, relative link, and <code>just &lt;recipe&gt;</code>{" "}
+          command in <code>AGENTS.md</code> and architecture docs against the
+          live tree.
         </p>
         <p>
-          A compact <code>docs/FEATURE_MAP.md</code> indexes every user-facing
-          route, ARIA landmark, API/SSE endpoint, and test file in one table,
-          turning multi-turn repo exploration into a single read.
+          A compact <code>docs/FEATURE_MAP.md</code> lists every route, ARIA
+          landmark, API endpoint, and test file in one table, so an agent finds
+          the right files in one read instead of five searches.
         </p>
       </article>
 
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">04</span>
-          <h3>Typed cross-layer contracts &amp; dead-code locks</h3>
+          <h3>Generated API types &amp; staged git hooks</h3>
         </div>
         <p>
           Frontend types are generated directly from the FastAPI OpenAPI schema
           via <code>openapi-typescript</code> (<code>schema.gen.ts</code>), and
-          CI verifies zero schema drift. <code>knip</code> blocks unused
-          exports, files, and dependencies on the frontend while a pre-commit
-          check enforces a single Alembic migration head.
+          CI fails on drift. <code>knip</code> catches unused exports and
+          dependencies on the frontend, while a pre-commit check enforces a
+          single Alembic migration head.
         </p>
         <p>
-          Staged-index pre-commit hooks run only the checks relevant to touched
-          subtrees using <code>git checkout-index</code> into a temporary
-          directory so unstaged edits never corrupt verification.
+          The pre-commit hook checks out staged files into a temp directory and
+          runs only the checks for touched subtrees, so unstaged edits never
+          skew the result.
         </p>
       </article>
 
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">05</span>
-          <h3>Model tiering, sub-agent isolation, and worktrees</h3>
+          <h3>Cheap sub-agents &amp; isolated worktrees</h3>
         </div>
         <p>
-          Of 801 measured threads, <strong>707 (88.3%)</strong> ran as
-          short-lived sub-agents. Keeping noisy file exploration, log triage, and
-          bulk audits inside disposable sub-agent threads kept{" "}
-          <strong>1.06B exploration tokens</strong> out of long parent threads
-          (some reaching 175 turns where every extra token is re-billed on every
-          subsequent turn).
+          Out of 801 sessions, <strong>707 (88.3%)</strong> were short-lived
+          sub-agents. Keeping file searches, log reads, and bulk audits out of
+          long parent threads kept <strong>1.06B exploration tokens</strong> from
+          being re-billed on every later turn.
         </p>
         <p>
-          Routing routine reads to Flash-tier models, everyday edits to
-          mid-tier defaults, and flagship models strictly to architecture or
-          stuck bugs saved 46.9% against all-flagship spend. Isolated{" "}
-          <code>Worktrunk</code> git worktrees let parallel agents edit disjoint
-          tracks without stepping on shared state.
+          Using Flash models for searches, mid-tier models for normal edits, and
+          flagship models only for hard architecture or stuck bugs saved 46.9%
+          compared to using flagship models everywhere.{" "}
+          <code>Worktrunk</code> git worktrees let parallel agents edit separate
+          branches without colliding.
         </p>
       </article>
 
       <article class="ag-pillar">
         <div class="ag-pillar-head">
           <span class="ag-pillar-num">06</span>
-          <h3>Production LLM spend guardrails</h3>
+          <h3>Runtime LLM spend guards</h3>
         </div>
         <p>
-          The same static discipline applies to the application’s own runtime
-          LLM calls. <code>check_architecture.py</code> fails the build if any
-          module instantiates a model client without calling{" "}
-          <code>record_provider_usage()</code> or invokes paid search/scrape
-          tools outside a daily budget guard.
+          The same checks protect the app’s own runtime LLM calls.{" "}
+          <code>check_architecture.py</code> fails if any module creates a model
+          client without calling <code>record_provider_usage()</code> or calls
+          paid search/scrape tools without a daily budget guard.
         </p>
         <p>
-          Deterministic regex and text extractors run ahead of vision/LLM
-          pipelines, uploaded PDFs are capped at 12 pages, Flash models handle
-          inline critiques and extraction, and a live spend circuit breaker caps
-          daily burn.
+          Regex and text extractors run before vision or LLM calls, uploaded
+          PDFs are capped at 12 pages, Flash models handle extraction and inline
+          edits, and a daily spend circuit breaker caps runtime burn.
         </p>
       </article>
     </div>
@@ -443,12 +430,12 @@ const articleJsonLd = {
   <section class="ag-section" id="install">
     <div class="ag-sec-head">
       <span class="ag-idx">04</span>
-      <h2>Install &amp; starter templates</h2>
+      <h2>Install &amp; starter scripts</h2>
     </div>
     <p class="ag-lead">
-      The <code>agentify-codebase</code> skill packages the audit scorecard,
-      decomposition recipes, and stdlib-only starter scripts so any repository
-      can adopt zero-slack checks incrementally.
+      <code>agentify-codebase</code> packages the audit checklist, file-split
+      patterns, and stdlib-only starter scripts so you can drop them into any
+      repo.
     </p>
 
     <div class="ag-install-card">
@@ -466,20 +453,20 @@ const articleJsonLd = {
       <ul class="ag-template-list">
         <li>
           <code>templates/check_architecture.py</code> — Python AST boundary,
-          auth, telemetry, and one-way ratchet gate with <code>--self-test</code>{" "}
-          and <code>--fix-ratchets</code>
+          auth, usage-logging, and file-size ratchet check with{" "}
+          <code>--self-test</code> and <code>--fix-ratchets</code>
         </li>
         <li>
           <code>templates/check-patterns.mjs</code> — Zero-dependency TypeScript
-          and React pattern gate with ratchet tightening
+          and React pattern check with file-size ratchets
         </li>
         <li>
-          <code>templates/check-docs.py</code> — Sub-50ms verifier for{" "}
+          <code>templates/check-docs.py</code> — Sub-50ms check for{" "}
           <code>AGENTS.md</code> paths, links, and task-runner commands
         </li>
         <li>
-          <code>templates/pre-commit</code> — Staged-index git hook dispatching
-          only touched-subtree gates
+          <code>templates/pre-commit</code> — Staged-index git hook running only
+          the checks for touched directories
         </li>
       </ul>
 
@@ -490,7 +477,7 @@ const articleJsonLd = {
           target="_blank"
           rel="noopener"
         >
-          Explore rissalhedna/skills on GitHub ↗
+          View rissalhedna/skills on GitHub ↗
         </a>
         <a class="ag-btn" href="/">← Back to homepage</a>
       </div>

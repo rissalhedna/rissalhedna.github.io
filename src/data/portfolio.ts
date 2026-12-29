@@ -94,7 +94,7 @@ export const PROFILE = {
 export const RECENT_NEWS: NewsItem[] = [
   {
     date: "Dec 2026",
-    text: "Open-sourced agentify-codebase and published an empirical writeup on zero-slack coding-agent guardrails across 801 threads.",
+    text: "Published agentify-codebase and wrote up the numbers from 801 coding-agent sessions on splitting big files and replacing AGENTS.md prose with local checks.",
     link: { label: "Engineering writeup", href: "/agentify/" },
   },
   {
@@ -309,7 +309,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "Agent Skills (agentify-codebase & desloppify)",
     href: "https://github.com/rissalhedna/skills",
     description:
-      "Reusable coding-agent skills for sub-100ms AST gates, one-way module ratchets, and technical prose/code cleanup, backed by 801-thread telemetry in the /agentify/ engineering writeup.",
+      "Coding-agent skills for <100ms local AST checks, file-size caps, and cleaning up AI-generated prose and code, with numbers from 801 sessions in the /agentify/ notes.",
   },
   {
     year: "2026",
