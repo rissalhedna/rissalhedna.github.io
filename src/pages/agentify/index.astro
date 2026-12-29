@@ -1,0 +1,516 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/agentify.css";
+import { PROFILE } from "../../data/portfolio";
+
+const navLinks = [
+  { label: "Numbers", href: "#numbers" },
+  { label: "Ratchets", href: "#ratchets" },
+  { label: "Gates", href: "#gates" },
+  { label: "Install", href: "#install" },
+];
+
+const installCmd = "npx skills add rissalhedna/skills --skill agentify-codebase";
+
+const articleJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: "Zero-Slack Codebases for Coding Agents",
+  datePublished: "2026-12-28",
+  author: {
+    "@type": "Person",
+    name: PROFILE.name,
+    url: PROFILE.siteUrl,
+  },
+  url: `${PROFILE.siteUrl}/agentify/`,
+  codeRepository: "https://github.com/rissalhedna/skills",
+};
+---
+
+<BaseLayout
+  title="Zero-Slack Codebases for Coding Agents · Mohamed Rissal Hedna"
+  description="Empirical telemetry from 801 Zed agent threads and 265 commits on Tessera: how sub-100ms AST gates, one-way ratchets, and monolith decomposition cut commit cost by 53% and active agent time by 43%."
+  canonicalPath="/agentify/"
+  ogType="article"
+  brandLabel="← Mohamed Rissal Hedna"
+  brandHref="/"
+  navLinks={navLinks}
+  wide={true}
+  jsonLd={articleJsonLd}
+>
+  <section class="ag-hero">
+    <div class="ag-kicker">
+      <span class="ag-pill">Engineering Report</span>
+      <span>December 2026</span>
+      <span>801 Agent Threads · 265 Commits · 860k Code LOC</span>
+    </div>
+
+    <h1 class="ag-title">Zero-Slack Codebases for Coding Agents</h1>
+
+    <p class="ag-summary">
+      Never ask a coding agent to remember in prose what a sub-100ms static
+      check can enforce with an exact fix instruction. After five weeks of
+      building{" "}
+      <a href="https://tessera.withrssle.com/" target="_blank" rel="noopener">
+        Tessera
+      </a>{" "}
+      with coding agents, replacing prose conventions with AST gates, one-way
+      module ratchets, and decomposed files cut standardized cost per commit by
+      53% and active agent time by 43%.
+    </p>
+
+    <div class="ag-install-bar">
+      <div class="ag-cmd-box">
+        <code>{installCmd}</code>
+        <button
+          class="copy-btn ag-copy-inline"
+          type="button"
+          data-copy={installCmd}
+        >
+          Copy
+        </button>
+      </div>
+      <a
+        class="ag-btn primary"
+        href="https://github.com/rissalhedna/skills"
+        target="_blank"
+        rel="noopener"
+      >
+        View skill on GitHub ↗
+      </a>
+    </div>
+
+    <div class="ag-stat-strip" aria-label="Headline telemetry">
+      <div class="ag-stat-card">
+        <div class="ag-stat-val is-good">−53%</div>
+        <div class="ag-stat-label">Cost per 706-LOC commit ($1.50 → $0.71)</div>
+      </div>
+      <div class="ag-stat-card">
+        <div class="ag-stat-val is-good">−43%</div>
+        <div class="ag-stat-label">Active agent time (12.7m → 7.2m)</div>
+      </div>
+      <div class="ag-stat-card">
+        <div class="ag-stat-val is-good">−44%</div>
+        <div class="ag-stat-label">Tool calls per commit (88.6 → 49.7)</div>
+      </div>
+      <div class="ag-stat-card">
+        <div class="ag-stat-val">92.2%</div>
+        <div class="ag-stat-label">Prompt cache hit rate (+3.5 pp)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: MEASURED RESULTS -->
+  <section class="ag-section" id="numbers">
+    <div class="ag-sec-head">
+      <span class="ag-idx">01</span>
+      <h2>Measured results</h2>
+    </div>
+    <p class="ag-lead">
+      Every figure below comes from local thread telemetry across{" "}
+      <strong>801 Zed agent threads</strong> and{" "}
+      <strong>265 local commits</strong> on Tessera (a FastAPI, PostgreSQL, and
+      React 19 monorepo). To compare work fairly across feature spikes, commits
+      are normalized to the repository’s median <strong>706-LOC</strong>{" "}
+      standardized commit after stripping lockfiles, generated OpenAPI schemas,
+      and skill markdown files.
+    </p>
+
+    <h3 class="ag-subhead">Phase comparison (per standardized 706-LOC commit)</h3>
+    <div class="ag-table-scroll">
+      <table class="ag-table">
+        <thead>
+          <tr>
+            <th>Phase</th>
+            <th>Window</th>
+            <th class="num">Cost / commit</th>
+            <th class="num">Active time</th>
+            <th class="num">Tool calls</th>
+            <th class="num">Cache hit rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Phase 0 · Greenfield &amp; migrations</td>
+            <td class="muted-cell">Nov 22 – Dec 19</td>
+            <td class="num">$0.78</td>
+            <td class="num muted-cell">—</td>
+            <td class="num muted-cell">—</td>
+            <td class="num muted-cell">—</td>
+          </tr>
+          <tr>
+            <td>Phase 1 · Mature baseline (prose rules)</td>
+            <td class="muted-cell">Dec 20 – Dec 25</td>
+            <td class="num">$1.50</td>
+            <td class="num">12.7m</td>
+            <td class="num">88.6</td>
+            <td class="num">88.7%</td>
+          </tr>
+          <tr class="is-highlight">
+            <td><strong>Phase 2 · Zero-slack + decomposed</strong></td>
+            <td class="muted-cell">Dec 26 – Dec 28</td>
+            <td class="num good">$0.71 (−53%)</td>
+            <td class="num good">7.2m (−43%)</td>
+            <td class="num good">49.7 (−44%)</td>
+            <td class="num good">92.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="ag-subhead">Lifetime counterfactuals across all 801 threads</h3>
+    <div class="ag-table-scroll">
+      <table class="ag-table">
+        <thead>
+          <tr>
+            <th>Pricing &amp; caching regime</th>
+            <th class="num">Total spend</th>
+            <th class="num">Savings from actual workflow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-highlight">
+            <td><strong>Actual (tiered models + prompt caching)</strong></td>
+            <td class="num"><strong>$1,141.88</strong></td>
+            <td class="num muted-cell">Baseline</td>
+          </tr>
+          <tr>
+            <td>Counterfactual · All-flagship routing</td>
+            <td class="num">$2,148.57</td>
+            <td class="num good">−46.9%</td>
+          </tr>
+          <tr>
+            <td>Counterfactual · All-Opus routing</td>
+            <td class="num">$4,129.66</td>
+            <td class="num good">−72.3%</td>
+          </tr>
+          <tr>
+            <td>Counterfactual · Uncached (0% prompt cache)</td>
+            <td class="num">$4,265.19</td>
+            <td class="num good">−73.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ag-caveats">
+      <div class="ag-caveats-title">Measurement caveats</div>
+      <ul>
+        <li>
+          <strong>Phase 0 greenfield bias:</strong> The $0.78/commit cost from
+          Nov 22 to Dec 19 reflects greenfield scaffolding and isolated data
+          migrations where modules were small and decoupled. As the codebase
+          matured in Phase 1, edit cost doubled to $1.50/commit until static
+          gates and decomposition reversed the trend.
+        </li>
+        <li>
+          <strong>Phase 2 churn and Dec 28 flagship audit:</strong> The Dec 26–28
+          window includes bulk refactoring across 13 large entrypoints alongside
+          a focused Dec 28 flagship-model audit. High-churn splitting amplifies
+          raw line diffs, while the Dec 28 audit pushed flagship model share up
+          inside that three-day slice.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02: RATCHETS & MONOLITH DECOMPOSITION -->
+  <section class="ag-section" id="ratchets">
+    <div class="ag-sec-head">
+      <span class="ag-idx">02</span>
+      <h2>One-way ratchets &amp; monolith decomposition</h2>
+    </div>
+    <p class="ag-lead">
+      Multi-thousand-line files degrade agent accuracy because models re-read
+      irrelevant context on every edit. Across two refactoring commits,{" "}
+      <strong>13 entrypoints dropped from 34,553 to 4,675 LOC (−86%)</strong>,
+      and one-way ceilings in <code>check_architecture.py</code> and{" "}
+      <code>check-patterns.mjs</code> prevent them from growing back.
+    </p>
+
+    <div class="ag-table-scroll">
+      <table class="ag-table">
+        <thead>
+          <tr>
+            <th>Decomposed entrypoint (top 8 of 13)</th>
+            <th class="num">Before</th>
+            <th class="num">After</th>
+            <th class="num">Reduction</th>
+            <th>Extracted structure</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>api/app/db/repository.py</code></td>
+            <td class="num">6,274</td>
+            <td class="num">228</td>
+            <td class="num good">−96%</td>
+            <td>13 domain modules in <code>db/repos/</code> + mappers</td>
+          </tr>
+          <tr>
+            <td><code>api/app/agents/inline_editor.py</code></td>
+            <td class="num">3,743</td>
+            <td class="num">486</td>
+            <td class="num good">−87%</td>
+            <td>Schemas, deterministic rules, letter/CV coaches</td>
+          </tr>
+          <tr>
+            <td><code>web/app/workspace.tsx</code></td>
+            <td class="num">2,946</td>
+            <td class="num">481</td>
+            <td class="num good">−84%</td>
+            <td>Focused domain hooks under <code>workspace/</code></td>
+          </tr>
+          <tr>
+            <td><code>web/app/lib/timing.ts</code></td>
+            <td class="num">2,810</td>
+            <td class="num">32</td>
+            <td class="num good">−99%</td>
+            <td>Sub-modules in <code>lib/timing/</code> + RAF runner</td>
+          </tr>
+          <tr>
+            <td><code>web/app/lib/api/client.ts</code></td>
+            <td class="num">2,702</td>
+            <td class="num">15</td>
+            <td class="num good">−99%</td>
+            <td>Domain clients in <code>lib/api/domains/</code></td>
+          </tr>
+          <tr>
+            <td><code>api/app/agents/document_parser.py</code></td>
+            <td class="num">2,510</td>
+            <td class="num">722</td>
+            <td class="num good">−71%</td>
+            <td>Extractors, course parser, deterministic fallbacks</td>
+          </tr>
+          <tr>
+            <td><code>api/app/services/cv_render.py</code></td>
+            <td class="num">2,434</td>
+            <td class="num">231</td>
+            <td class="num good">−91%</td>
+            <td>LaTeX, PDF, hydration, and variant builders</td>
+          </tr>
+          <tr>
+            <td><code>api/app/agents/strategist.py</code></td>
+            <td class="num">2,424</td>
+            <td class="num">708</td>
+            <td class="num good">−71%</td>
+            <td>Context builder, prompts, citations, fallback</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03: THE 6 PILLARS -->
+  <section class="ag-section" id="gates">
+    <div class="ag-sec-head">
+      <span class="ag-idx">03</span>
+      <h2>What actually worked: the 6 pillars</h2>
+    </div>
+    <p class="ag-lead">
+      Prose guidelines fail predictably once context exceeds 50k tokens. Each
+      pillar replaces a behavioral request with a deterministic local check or
+      bounded workflow invariant.
+    </p>
+
+    <div class="ag-pillars">
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">01</span>
+          <h3>Sub-100ms zero-slack AST &amp; pattern gates</h3>
+        </div>
+        <p>
+          Two stdlib-only scripts (<code>api/scripts/check_architecture.py</code>{" "}
+          for Python AST analysis and <code>web/scripts/check-patterns.mjs</code>{" "}
+          for TypeScript/React) enforce layer boundaries, auth defaults, typed{" "}
+          <code>response_model=</code> declarations, async{" "}
+          <code>lazy="raise"</code> safety, and ban raw <code>&lt;select&gt;</code>{" "}
+          elements or scattered timers.
+        </p>
+        <p>
+          Every rule emits an exact one-line fix instruction so an agent corrects
+          violations on its next turn without guessing. Both scripts run{" "}
+          <code>--self-test</code> against planted failing and passing fixtures
+          before scanning the repository, ensuring a broken regex never passes CI
+          silently.
+        </p>
+      </article>
+
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">02</span>
+          <h3>One-way file-size ratchets &amp; stale-ratchet enforcement</h3>
+        </div>
+        <p>
+          Legacy files over the global ceiling (800 LOC backend, 650 LOC
+          frontend, 350 LOC routes) have their exact current line count pinned in
+          a ratchet map. Adding a single line fails immediately.
+        </p>
+        <p>
+          Shrinking a ratcheted file by 25–40 LOC or crossing below the global
+          limit also fails with <code>[stale-ratchet]</code> until you run{" "}
+          <code>--fix-ratchets</code>, locking the smaller footprint permanently.
+          Decomposed entrypoints like <code>cv_render.py</code> (260 LOC) and{" "}
+          <code>client.ts</code> (40 LOC) sit under{" "}
+          <code>FACADE_MODULE_CEILINGS</code> so inline code cannot creep back in.
+        </p>
+      </article>
+
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">03</span>
+          <h3>Machine-verified agent context</h3>
+        </div>
+        <p>
+          Stale documentation sends agents down dead file paths.{" "}
+          <code>scripts/check-docs.py</code> runs in under 50ms and parses every
+          backticked repo path, relative markdown link, and{" "}
+          <code>just &lt;recipe&gt;</code> command across <code>AGENTS.md</code>{" "}
+          and core architecture docs, failing CI if any referenced file or
+          recipe disappears.
+        </p>
+        <p>
+          A compact <code>docs/FEATURE_MAP.md</code> indexes every user-facing
+          route, ARIA landmark, API/SSE endpoint, and test file in one table,
+          turning multi-turn repo exploration into a single read.
+        </p>
+      </article>
+
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">04</span>
+          <h3>Typed cross-layer contracts &amp; dead-code locks</h3>
+        </div>
+        <p>
+          Frontend types are generated directly from the FastAPI OpenAPI schema
+          via <code>openapi-typescript</code> (<code>schema.gen.ts</code>), and
+          CI verifies zero schema drift. <code>knip</code> blocks unused
+          exports, files, and dependencies on the frontend while a pre-commit
+          check enforces a single Alembic migration head.
+        </p>
+        <p>
+          Staged-index pre-commit hooks run only the checks relevant to touched
+          subtrees using <code>git checkout-index</code> into a temporary
+          directory so unstaged edits never corrupt verification.
+        </p>
+      </article>
+
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">05</span>
+          <h3>Model tiering, sub-agent isolation, and worktrees</h3>
+        </div>
+        <p>
+          Of 801 measured threads, <strong>707 (88.3%)</strong> ran as
+          short-lived sub-agents. Keeping noisy file exploration, log triage, and
+          bulk audits inside disposable sub-agent threads kept{" "}
+          <strong>1.06B exploration tokens</strong> out of long parent threads
+          (some reaching 175 turns where every extra token is re-billed on every
+          subsequent turn).
+        </p>
+        <p>
+          Routing routine reads to Flash-tier models, everyday edits to
+          mid-tier defaults, and flagship models strictly to architecture or
+          stuck bugs saved 46.9% against all-flagship spend. Isolated{" "}
+          <code>Worktrunk</code> git worktrees let parallel agents edit disjoint
+          tracks without stepping on shared state.
+        </p>
+      </article>
+
+      <article class="ag-pillar">
+        <div class="ag-pillar-head">
+          <span class="ag-pillar-num">06</span>
+          <h3>Production LLM spend guardrails</h3>
+        </div>
+        <p>
+          The same static discipline applies to the application’s own runtime
+          LLM calls. <code>check_architecture.py</code> fails the build if any
+          module instantiates a model client without calling{" "}
+          <code>record_provider_usage()</code> or invokes paid search/scrape
+          tools outside a daily budget guard.
+        </p>
+        <p>
+          Deterministic regex and text extractors run ahead of vision/LLM
+          pipelines, uploaded PDFs are capped at 12 pages, Flash models handle
+          inline critiques and extraction, and a live spend circuit breaker caps
+          daily burn.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04: INSTALL & TEMPLATES -->
+  <section class="ag-section" id="install">
+    <div class="ag-sec-head">
+      <span class="ag-idx">04</span>
+      <h2>Install &amp; starter templates</h2>
+    </div>
+    <p class="ag-lead">
+      The <code>agentify-codebase</code> skill packages the audit scorecard,
+      decomposition recipes, and stdlib-only starter scripts so any repository
+      can adopt zero-slack checks incrementally.
+    </p>
+
+    <div class="ag-install-card">
+      <div class="ag-cmd-box">
+        <code>{installCmd}</code>
+        <button
+          class="copy-btn ag-copy-inline"
+          type="button"
+          data-copy={installCmd}
+        >
+          Copy
+        </button>
+      </div>
+
+      <ul class="ag-template-list">
+        <li>
+          <code>templates/check_architecture.py</code> — Python AST boundary,
+          auth, telemetry, and one-way ratchet gate with <code>--self-test</code>{" "}
+          and <code>--fix-ratchets</code>
+        </li>
+        <li>
+          <code>templates/check-patterns.mjs</code> — Zero-dependency TypeScript
+          and React pattern gate with ratchet tightening
+        </li>
+        <li>
+          <code>templates/check-docs.py</code> — Sub-50ms verifier for{" "}
+          <code>AGENTS.md</code> paths, links, and task-runner commands
+        </li>
+        <li>
+          <code>templates/pre-commit</code> — Staged-index git hook dispatching
+          only touched-subtree gates
+        </li>
+      </ul>
+
+      <div class="ag-actions">
+        <a
+          class="ag-btn primary"
+          href="https://github.com/rissalhedna/skills"
+          target="_blank"
+          rel="noopener"
+        >
+          Explore rissalhedna/skills on GitHub ↗
+        </a>
+        <a class="ag-btn" href="/">← Back to homepage</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy") || "";
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () {
+              btn.textContent = "Copy";
+            }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

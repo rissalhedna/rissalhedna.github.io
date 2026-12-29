@@ -1,0 +1,419 @@
+/* ==========================================================================
+   /agentify/ Engineering Writeup — Warm Editorial Minimal Styling
+   Shares color, typography, and dark/light tokens with global.css
+   ========================================================================== */
+
+.ag-hero {
+  padding: 56px 0 36px;
+}
+
+.ag-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ag-kicker .ag-pill {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.ag-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.ag-summary {
+  margin-top: 20px;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+}
+
+.ag-install-bar {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.ag-cmd-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ag-cmd-box code {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ag-copy-inline {
+  position: static;
+  flex-shrink: 0;
+  min-height: 30px;
+}
+
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.ag-btn:hover {
+  background: var(--surface);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.ag-btn.primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.ag-btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.ag-stat-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.ag-stat-card {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.ag-stat-val {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ag-stat-val.is-good {
+  color: var(--good);
+}
+
+.ag-stat-label {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+  .ag-stat-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 440px) {
+  .ag-stat-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sections */
+.ag-section {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ag-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ag-idx {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.ag-sec-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.5vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.ag-lead {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  max-width: 66ch;
+  margin-bottom: 24px;
+}
+
+.ag-lead strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ag-subhead {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 28px 0 12px;
+}
+
+.ag-subhead:first-of-type {
+  margin-top: 8px;
+}
+
+/* Tables */
+.ag-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-elevated);
+}
+
+.ag-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ag-table th,
+.ag-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ag-table th {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.ag-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ag-table td.num,
+.ag-table th.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.ag-table td.good {
+  color: var(--good);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.ag-table td.muted-cell {
+  color: var(--muted);
+}
+
+.ag-table tr.is-highlight td {
+  background: var(--accent-soft);
+}
+
+.ag-table code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+/* Caveats callout */
+.ag-caveats {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.ag-caveats-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.ag-caveats ul {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.ag-caveats strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Pillars grid */
+.ag-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ag-pillar {
+  padding: 20px 22px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.ag-pillar-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ag-pillar-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.ag-pillar h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ag-pillar p {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.ag-pillar p + p {
+  margin-top: 8px;
+}
+
+.ag-pillar code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.ag-code-block {
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.ag-code-block pre {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Install & Templates footer band */
+.ag-install-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.ag-template-list {
+  margin: 16px 0 22px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.ag-template-list code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+.ag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
